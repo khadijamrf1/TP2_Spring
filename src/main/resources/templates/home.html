@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<head>
+    <title>Accueil</title>
+</head>
+
+<body>
+
+<h2 th:text="${message}"></h2>
+
+<p><a th:href="@{/logout}">Se déconnecter</a></p>
+
+<!-- ADMIN -->
+<p sec:authorize="hasRole('ADMIN')">
+    <a th:href="@{/admin/dashboard}">Espace Admin</a>
+</p>
+
+<!-- PHARMACIEN (admin aussi) -->
+<p sec:authorize="hasRole('PHARMACIEN') or hasRole('ADMIN')">
+    <a th:href="@{/pharmacien/medicaments}">Espace Pharmacien</a>
+</p>
+
+<!-- CAISSIER (admin aussi) -->
+<p sec:authorize="hasRole('CAISSIER') or hasRole('ADMIN')">
+    <a th:href="@{/caissier/ventes}">Espace Caissier</a>
+</p>
+
+<!-- CLIENT (admin aussi) -->
+<p sec:authorize="hasRole('CLIENT') or hasRole('ADMIN')">
+    <a th:href="@{/client/catalogue}">Espace Client</a>
+</p>
+
+</body>
+</html>

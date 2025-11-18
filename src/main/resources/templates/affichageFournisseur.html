@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Fournisseurs</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-success">Liste des Fournisseurs</h2>
+
+    <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-success">
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Téléphone</th>
+                <th>Adresse</th>
+            </tr>
+        <tr th:each="fournisseur : ${fournisseurs}">
+    <td th:text="${fournisseur.id}"></td>
+    <td th:text="${fournisseur.nom}"></td>
+    <td th:text="${fournisseur.contact}"></td> 
+    <td th:text="${fournisseur.adresse}"></td>
+</tr>
+        
+    </table>
+</div>
+
+</body>
+</html>

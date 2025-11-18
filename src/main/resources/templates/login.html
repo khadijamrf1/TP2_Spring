@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Connexion</title>
+</head>
+<body>
+
+<h2>Connexion</h2>
+
+<form th:action="@{/login}" method="post">
+
+    <label>Utilisateur</label>
+    <input type="text" name="username">
+
+    <label>Mot de passe</label>
+    <input type="password" name="password">
+
+    <button type="submit">Se connecter</button>
+
+    <p th:if="${param.error}" style="color:red;">
+        Identifiants incorrects.
+    </p>
+
+    <p th:if="${param.logout}" style="color:green;">
+        Déconnexion réussie.
+    </p>
+
+</form>
+
+</body>
+</html>
